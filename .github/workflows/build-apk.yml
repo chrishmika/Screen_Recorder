@@ -1,0 +1,52 @@
+name: Build SwiftRec APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Ensure Android SDK licenses are accepted
+        run: yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: Generate signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias swiftrec \
+            -storepass swiftrec123 -keypass swiftrec123 \
+            -dname "CN=SwiftRec, OU=Mobile, O=SwiftRec, L=Local, S=Local, C=US"
+
+      - name: Build minified release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release.jks
+          KEYSTORE_PASSWORD: swiftrec123
+          KEY_ALIAS: swiftrec
+          KEY_PASSWORD: swiftrec123
+        run: gradle assembleRelease --no-daemon
+
+      - name: Upload finalized APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SwiftRec-Release-APK
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

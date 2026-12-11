@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SwiftRec</string>
+    <string name="tile_label">Screen Record</string>
+    <string name="subtitle">Lightweight native screen recorder</string>
+    <string name="status_ready">Ready to record</string>
+    <string name="status_recording">Recording in progress</string>
+    <string name="status_paused">Recording paused</string>
+    <string name="btn_start">Start Recording</string>
+    <string name="btn_stop">Stop Recording</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume">Resume</string>
+    <string name="section_audio">Audio Source</string>
+    <string name="section_quality">Video Quality</string>
+    <string name="section_fps">Frame Rate</string>
+    <string name="section_save">Save Location</string>
+    <string name="default_save_location">Movies / SwiftRec (Default)</string>
+    <string name="btn_add_tile">Add Quick Settings Tile</string>
+    <string name="audio_none">Mute</string>
+    <string name="audio_mic">Mic</string>
+    <string name="audio_system">System</string>
+    <string name="audio_both">Both</string>
+    <string name="notif_channel_recording">Active Recording Controls</string>
+    <string name="notif_channel_saved">Saved Recordings</string>
+</resources>
